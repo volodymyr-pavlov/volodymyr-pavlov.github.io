@@ -50,6 +50,17 @@ func TestInlineSVGDropsThePrologAndHidesTheDrawing(t *testing.T) {
 	}
 }
 
+func TestInlineSVGDropsTheStyles(t *testing.T) {
+	raw := "<svg viewBox=\"0 0 1 1\"><style>\nsvg { color: red; }\n</style><path d=\"M0 0\"/></svg>"
+	got, err := inlineSVG("logo.svg", []byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `<svg aria-hidden="true" focusable="false" viewBox="0 0 1 1"><path d="M0 0"/></svg>`; string(got) != want {
+		t.Errorf("inlineSVG() = %q, want %q", got, want)
+	}
+}
+
 func TestInlineSVGRejectsAFileWithoutSVG(t *testing.T) {
 	if _, err := inlineSVG("logo.svg", []byte("<html></html>")); err == nil {
 		t.Error("inlineSVG() accepted a file without an <svg> element")

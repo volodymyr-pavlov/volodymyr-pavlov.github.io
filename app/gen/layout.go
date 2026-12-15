@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"regexp"
 	"strings"
 )
 
@@ -90,14 +91,20 @@ func homeHref(root string) string {
 	return root
 }
 
-// inlineSVG turns an SVG file into markup for the page, so main.css can animate parts of the drawing.
+// svgStyle matches a style element of an SVG file.
+var svgStyle = regexp.MustCompile(`(?s)<style[^>]*>.*?</style>`)
+
+// inlineSVG turns an SVG file into markup for the page, so main.css can animate parts of the drawing. It drops the
+// style elements of the file: they color the drawing where it stands alone, as the favicon does, and the content
+// security policy of the page blocks them.
 func inlineSVG(file string, raw []byte) (template.HTML, error) {
 	svg := strings.TrimSpace(string(raw))
 	start := strings.Index(svg, "<svg")
 	if start < 0 {
 		return "", fmt.Errorf("%s has no <svg> element", file)
 	}
-	return template.HTML(`<svg aria-hidden="true" focusable="false"` + svg[start+len("<svg"):]), nil
+	svg = svgStyle.ReplaceAllString(svg[start+len("<svg"):], "")
+	return template.HTML(`<svg aria-hidden="true" focusable="false"` + svg), nil
 }
 
 // scriptView is what the script template shows.
