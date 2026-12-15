@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.0](https://github.com/volodymyr-pavlov/volodymyr-pavlov.github.io/compare/v1.6.0...v1.7.0) (2026-12-15)
+
+### Features
+
+* add a dark theme that follows the system setting ([92d5bf0](https://github.com/volodymyr-pavlov/volodymyr-pavlov.github.io/commit/92d5bf0bd9b14be1b6eeb9a78012cd9de5fcfc5d))
+
 ## [1.6.0](https://github.com/volodymyr-pavlov/volodymyr-pavlov.github.io/compare/v1.5.2...v1.6.0) (2026-11-01)
 
 ### Features
